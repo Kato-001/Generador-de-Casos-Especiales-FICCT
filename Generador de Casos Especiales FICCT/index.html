@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casos especiales UAGRM</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVEGACIÓN -->
+<nav class="d-print-none">
+  <ul class="nav justify-content-center">
+    <li class="nav-item"><a class="nav-link active" href="#/">Registro</a></li>
+    <li class="nav-item"><a class="nav-link" href="#/mallacurricular">Malla</a></li>
+    <li class="nav-item"><a class="nav-link" href="#/carta">Carta</a></li>
+    <li class="nav-item"><a class="nav-link" href="#/boletainscripcion">Boleta</a></li>
+  </ul>
+</nav>
+
+<div id="app-root"></div>
+
+<!-- ===== TEMPLATES ===== -->
+
+<!-- Registro Estudiante -->
+<template id="formularioEstudiante">
+  <div id="containerFormularioEstudiante" class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-11 col-lg-9 col-xl-7">
+        <div class="card bg-white text-dark shadow">
+          <div class="card-header bg-primary text-white">Datos personales</div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <label class="form-label mb-0 fw-bold">Nombres</label>
+                <input id="inputNombres" type="text" class="form-control bg-white text-dark" />
+              </div>
+              <div class="col-md-6 mb-2">
+                <label class="form-label mb-0 fw-bold">Apellidos</label>
+                <input id="inputApellidos" type="text" class="form-control bg-white text-dark" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <label class="form-label mb-0 fw-bold">Nro. Registro</label>
+                <input id="inputRegistro" type="number" class="form-control bg-white text-dark" />
+              </div>
+              <div class="col-md-6 mb-2">
+                <label class="form-label mb-0 fw-bold">C.I.</label>
+                <input id="inputCarnet" type="number" class="form-control bg-white text-dark" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <label class="form-label mb-0 fw-bold">Celular</label>
+                <input id="inputCelular" type="number" class="form-control bg-white text-dark" />
+              </div>
+              <div class="col-md-6 mb-2">
+                <label class="form-label mb-0 fw-bold">Carrera</label>
+                <select id="selectCarreras" class="form-select bg-white text-dark"></select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-8 mb-2">
+                <label class="form-label mb-0 fw-bold">Director de carrera</label>
+                <input id="inputDirectorCarrera" type="text" class="form-control bg-white text-dark" />
+              </div>
+              <div class="col-md-4 d-flex align-items-end justify-content-end">
+                <button id="btnNuevoEstudiante" class="btn btn-secondary me-2">Nuevo</button>
+                <button id="btnGuardarEstudiante" class="btn btn-primary">Guardar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-credits text-center mt-3 d-print-none">
+          <p class="footer-credits-signature mb-2">&lt;𝙺𝚊𝚝𝚘/&gt;..........☕💻</p>
+          <a href="https://casosespeciales2026.vercel.app/#/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+            ✨ Inspiración
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<!-- Malla Curricular -->
+<template id="mallacurricular">
+  <div id="containerMallacurricular" class="container my-4">
+    <div class="text-center mb-3">
+      <p id="outCarreraEstudiante" class="fw-bold text-white mb-0"></p>
+      <p id="outCarreraNombre" class="text-white fw-bold"></p>
+    </div>
+    <div id="materiaEstadoInfo" class="text-center mb-3"></div>
+    <div class="d-flex justify-content-center gap-3 flex-wrap mb-3" id="materiaEstado">
+      <div class="form-check d-inline-flex align-items-center">
+        <input class="form-check-input" type="radio" name="materia" id="aprobada" value="aprobada" />
+        <label class="form-check-label text-white" for="aprobada"><span class="badge bg-success text-dark">Paso 1: Materias aprobadas</span></label>
+      </div>
+      <div class="form-check d-inline-flex align-items-center">
+        <input class="form-check-input" type="radio" name="materia" id="inscrita" value="inscrita" />
+        <label class="form-check-label text-white" for="inscrita"><span class="badge bg-warning text-dark">Paso 2: Materias inscritas</span></label>
+      </div>
+      <div class="form-check d-inline-flex align-items-center" id="casoEspecialContainer">
+        <input class="form-check-input" type="radio" name="materia" id="casoespecial" value="casoespecial" />
+        <label class="form-check-label text-white" for="casoespecial"><span class="badge bg-danger text-dark">Paso 3: Materias caso especial</span></label>
+      </div>
+    </div>
+    <div id="containerRows"></div>
+  </div>
+</template>
+
+<!-- Card Materia -->
+<template id="cardMateria">
+  <div class="card card-materia text-dark" data-electiva="false" data-materia-estado="noinscrita">
+    <div class="card-body text-center p-1">
+      <p data-materia-sigla class="fw-bold mb-0 text-dark"></p>
+      <p data-materia-nombre class="card-materia-title mb-0 text-dark"></p>
+    </div>
+  </div>
+</template>
+
+<!-- Materias Caso Especial -->
+<template id="materiaCasosEspeciales">
+  <div id="containerMateriaCasosEspeciales" class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="card bg-white text-dark shadow">
+          <div class="card-header bg-primary text-white">Materias de caso especial</div>
+          <div id="cardMateriaCasoEspecial" class="card-body"></div>
+          <div class="card-footer text-end">
+            <button id="btnGuardarCasosEspeciales" class="btn btn-primary">Guardar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- Formulario Caso Especial -->
+<template id="divMateriaCasoEspecialForm">
+  <div class="row align-items-center mb-2">
+    <div class="col-8">
+      <p id="outMateriaCasoEspecial" class="fw-medium mb-0 text-dark"></p>
+    </div>
+    <div class="col-4">
+      <label class="form-label mb-0 small text-dark">Grupo</label>
+      <input id="inputGrupoCasoEspecial" type="text" class="form-control form-control-sm text-uppercase bg-white text-dark" maxlength="3" />
+    </div>
+  </div>
+</template>
+
+<!-- CARTA -->
+<template id="carta">
+  <div id="containerCarta" class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-8">
+        <div class="carta-container bg-white text-dark p-4">
+          <p id="outLugarFecha" class="text-end text-dark">Santa Cruz de la Sierra, </p>
+          <p id="outCarreraDirector" class="fw-bold mb-0 text-dark"></p>
+          <p id="outCarreraNombre" class="fw-bold mb-0 text-dark">Director de Carrera de </p>
+          <p id="outCarreraSigla" class="fw-bold mb-1 text-dark"></p>
+          <p class="text-dark">Presente.-</p>
+          <p class="text-center fs-4 fw-bold my-3 text-dark">REF. SOLICITUD DE CASO ESPECIAL</p>
+          <p class="text-dark">Saludos cordiales.</p>
+          <p class="text-dark">Mediante la presente carta solicito a su autoridad la inscripción por caso especial de las siguientes materias:</p>
+          <div class="table-responsive my-3">
+            <table id="boletaInscripcionCarta" class="table table-bordered table-striped carta-table">
+              <thead style="background: #4a4a5a; color: #ffffff;">
+                <tr>
+                  <th style="width:8%">#</th>
+                  <th style="width:52%">Materia</th>
+                  <th style="width:25%" class="text-center">Sigla</th>
+                  <th style="width:15%" class="text-center">Grupo</th>
+                </tr>
+              </thead>
+            </table>
+          </div>
+          <p class="mb-1 text-dark">Por los siguientes motivos:</p>
+          <ul class="text-dark">
+            <li>Aprobar en menor tiempo las materias que me faltan en mi malla curricular.</li>
+            <li>Nivelarme.</li>
+          </ul>
+          <p class="text-dark">Esperando su aceptación y agradeciéndole de antemano me despido muy atentamente.</p>
+          <div class="mt-4 pt-3 text-center">
+            <p id="outEstudianteCarta" class="fw-bold mb-0 text-dark"></p>
+            <p id="outRegistroCarta" class="mb-0 text-dark"><span class="fw-bold">Nro. de Registro:</span> </p>
+            <p id="outCarnetCarta" class="mb-0 text-dark"><span class="fw-bold">C.I.:</span> </p>
+            <p id="outCelularCarta" class="mb-0 text-dark"><span class="fw-bold">Celular:</span> </p>
+          </div>
+          <div class="text-end mt-3">
+            <a href="#/boletainscripcion" class="btn btn-outline-secondary btn-sm d-print-none">Ver Boleta</a>
+            <button onclick="window.print()" class="btn btn-primary btn-sm d-print-none">Imprimir / PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- BOLETA DE INSCRIPCIÓN -->
+<template id="boletaInscripcion">
+  <div id="containerBoletaInscripcion" class="container my-4">
+    <div class="row justify-content-center">
+      <div id="areaContainerPrint" class="col-12 col-md-8 col-lg-6 boleta-container bg-white text-dark p-4">
+        <div class="text-center mb-3 boleta-header">
+          <p class="boleta-header-universidad fw-bold mb-0 text-dark">Universidad Autónoma Gabriel René Moreno</p>
+          <p id="outNombreFacultad" class="boleta-header-facultad fw-bold mb-0 text-dark"></p>
+          <p class="boleta-header-titulo fw-bold text-dark">BOLETA DE INSCRIPCIÓN - CASO ESPECIAL</p>
+        </div>
+        
+        <div class="boleta-fecha text-end mb-2">
+          <span id="outFechaBoleta" class="text-dark"></span>
+        </div>
+
+        <div class="boleta-registro-ci mb-3">
+          <div class="boleta-registro-block">
+            <span class="boleta-label">Nro. Registro:</span>
+            <span id="outNumeroRegistroBoletaInscripcion" class="boleta-registro-digits"></span>
+          </div>
+          <div class="boleta-ci-block">
+            <span class="boleta-label">C.I.:</span>
+            <span id="outNumeroCarnetBoleta" class="boleta-ci-value"></span>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <p class="fw-bold mb-0 text-dark" style="font-size: 0.9rem;">Ape. Paterno Ape. Materno Nombres</p>
+          <p id="outEstudianteBoleta" class="form-control bg-white text-dark fw-bold" style="font-size: 1rem; border: 2px solid #333;"></p>
+        </div>
+        
+        <div class="table-responsive">
+          <table id="boletaInscripcionCasoEspecial" class="table table-bordered boleta-table bg-white">
+            <thead style="background: #4a4a5a; color: #ffffff;">
+              <tr>
+                <th class="text-center" style="width:10%;">N</th>
+                <th class="text-center" style="width:70%;">Sigla materia</th>
+                <th class="text-center" style="width:20%;">Grupo</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        
+        <div class="text-end mt-3 d-print-none">
+          <a href="#/carta" class="btn btn-outline-secondary btn-sm">Ver Carta</a>
+          <button onclick="window.print()" class="btn btn-primary btn-sm">Imprimir / PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

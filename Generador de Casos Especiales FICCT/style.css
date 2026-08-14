@@ -1,0 +1,763 @@
+/* ===== TEMA OSCURO CON RECUADROS BLANCOS ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  background: #1a1a2e;
+  color: #ffffff;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* ===== NAVEGACIÓN ===== */
+.nav {
+  background: #16213e;
+  padding: 6px 0;
+  border-bottom: 1px solid #0f3460;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.nav-link {
+  color: #a0b4c8 !important;
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 6px 12px !important;
+}
+.nav-link.active,
+.nav-link:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+/* ===== SWITCH INFO BAR ===== */
+.switch-info-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+}
+.switch-info-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.switch-info-steps {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.switch-step {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #111;
+  min-width: 200px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.switch-step-success {
+  background: #d9f0d9;
+}
+.switch-step-warning {
+  background: #fff7b8;
+}
+.switch-step-danger {
+  background: #ffe2e2;
+}
+
+/* ===== BOTONES DE ESTADO ===== */
+#materiaEstado {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#materiaEstado .form-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 6px;
+}
+#materiaEstado .form-check-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+#materiaEstado .form-check-label {
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding-left: 1.8rem;
+}
+#materiaEstado .form-check-label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.55);
+  background: transparent;
+}
+#materiaEstado .form-check-input:checked + .form-check-label::before {
+  background: #2e7dff;
+  border-color: #2e7dff;
+  box-shadow: 0 0 0 4px rgba(46,125,255,0.15);
+}
+#materiaEstado .badge {
+  min-width: 120px;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  border-radius: 12px;
+}
+#materiaEstado .badge.bg-success {
+  background: #cfe6cf !important;
+  color: #000 !important;
+}
+#materiaEstado .badge.bg-warning {
+  background: #fff8b8 !important;
+  color: #000 !important;
+}
+#materiaEstado .badge.bg-danger {
+  background: #ffd7d7 !important;
+  color: #000 !important;
+}
+
+/* ===== CARDS DE MATERIA ===== */
+.card-materia {
+  max-width: 150px;
+  min-width: 100px;
+  max-height: 100px;
+  min-height: 75px;
+  margin: 4px;
+  display: inline-block !important;
+  padding: 0 !important;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 2px solid #555;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  vertical-align: top;
+  overflow: hidden;
+  background-color: #ffffff !important;
+}
+.card-materia:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.card-materia .card-body {
+  padding: 6px 8px !important;
+  background-color: transparent !important;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.card-materia-title {
+  font-size: 0.7rem;
+  font-stretch: ultra-condensed;
+  line-height: 1.1;
+  color: #000 !important;
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 600;
+}
+.card-materia p {
+  color: #000 !important;
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+/* ===== ESTADOS DE MATERIA ===== */
+.card-materia[data-materia-estado="aprobada"] {
+  background-color: #a3f3a3 !important;
+  border-color: #2d8f2d !important;
+}
+.card-materia[data-materia-estado="inscrita"] {
+  background-color: #f5f571 !important;
+  border-color: #b8b830 !important;
+}
+.card-materia[data-materia-estado="casoespecial"] {
+  background-color: #fcacac !important;
+  border-color: #c0392b !important;
+}
+.card-materia[data-materia-estado="noinscrita"] {
+  background-color: #ffffff !important;
+  border-color: #666 !important;
+}
+
+/* ===== MATERIAS CASO ESPECIAL - RECUADRO ===== */
+#cardMateriaCasoEspecial {
+  background: #ffffff !important;
+  border: 2px solid #444 !important;
+  border-radius: 8px !important;
+  padding: 15px !important;
+  margin: 5px 0 !important;
+}
+
+#cardMateriaCasoEspecial .row {
+  background: #f8f9fa !important;
+  border: 1px solid #ddd !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  margin: 4px 0 !important;
+}
+
+#cardMateriaCasoEspecial .row .col-8 p {
+  color: #000 !important;
+  font-weight: 600 !important;
+}
+
+#cardMateriaCasoEspecial .row .col-4 input {
+  border: 2px solid #333 !important;
+  background: #ffffff !important;
+  color: #000 !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+
+/* ===== CARTA ===== */
+.carta-container {
+  background: #ffffff !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  border: 1px solid #919090;
+  padding: 20px !important;
+  color: #000 !important;
+}
+.carta-container p,
+.carta-container li,
+.carta-container th,
+.carta-container td,
+.carta-container .fw-bold,
+.carta-container .text-dark,
+.carta-container .text-end,
+.carta-container .text-center {
+  color: #000 !important;
+  background-color: transparent !important;
+}
+.carta-table {
+  font-size: 0.85rem;
+  background: #ffffff !important;
+}
+.carta-table thead {
+  background: #4a4a5a !important;
+  color: #ffffff !important;
+}
+.carta-table thead th {
+  background: #4a4a5a !important;
+  color: #ffffff !important;
+  border: 1px solid #555 !important;
+}
+.carta-table td {
+  border: 1px solid #555 !important;
+}
+.carta-table tbody tr:nth-child(even) td {
+  background: #f5f5f5 !important;
+}
+
+/* ===== BOLETA ===== */
+.boleta-container {
+  background: #ffffff !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  border: 1px solid #444;
+  padding: 20px !important;
+  color: #000 !important;
+}
+.boleta-container p,
+.boleta-container .form-control,
+.boleta-container table,
+.boleta-container td,
+.boleta-container th,
+.boleta-container .text-dark,
+.boleta-container .fw-bold {
+  color: #000 !important;
+  background-color: #ffffff !important;
+}
+.boleta-header-universidad {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  margin-bottom: 2px !important;
+}
+.boleta-header-facultad {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  margin-bottom: 2px !important;
+}
+.boleta-header-titulo {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin-top: 6px !important;
+}
+.boleta-table td,
+.boleta-table th {
+  padding: 8px 10px;
+  border: 2px solid #333 !important;
+  text-align: center;
+  font-weight: 500;
+  color: #000 !important;
+  font-size: 0.95rem;
+}
+.boleta-table thead {
+  background: #4a4a5a !important;
+  color: #ffffff !important;
+}
+.boleta-table thead th {
+  background: #4a4a5a !important;
+  color: #ffffff !important;
+  border: 2px solid #333 !important;
+}
+.boleta-fecha {
+  font-size: 0.85rem;
+  color: #333 !important;
+}
+.boleta-registro-ci {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+}
+.boleta-registro-block,
+.boleta-ci-block {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.boleta-label {
+  font-weight: bold;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: #000 !important;
+}
+.boleta-registro-digits,
+.boleta-ci-value {
+  font-weight: bold;
+  font-size: 1.05rem;
+  letter-spacing: 3px;
+  border-bottom: 2px solid #333;
+  padding: 2px 6px;
+  white-space: nowrap;
+  color: #000 !important;
+}
+.boleta-ci-value {
+  letter-spacing: normal;
+}
+
+/* ===== FORMULARIOS ===== */
+.form-control,
+.form-select {
+  background: #ffffff !important;
+  color: #000 !important;
+  border: 1px solid #555;
+  font-size: 0.9rem;
+}
+.form-label {
+  color: #000 !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.card.bg-white {
+  background: #ffffff !important;
+}
+.card.bg-white .card-header {
+  background: #16213e !important;
+  color: #fff !important;
+}
+.card.bg-white .card-body {
+  background: #ffffff !important;
+}
+.card.bg-white .card-body label {
+  color: #000 !important;
+}
+
+/* ============================================================
+   IMPRESIÓN - DISEÑO INDEPENDIENTE PARA LA MALLA
+   ============================================================ */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10px !important;
+    margin: 0 !important;
+    padding: 5mm !important;
+  }
+  
+  #app-root {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* ===== MALLA EN IMPRESIÓN ===== */
+  #containerMallacurricular {
+    background: #ffffff !important;
+    padding: 3mm !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  
+  #containerMallacurricular .text-white {
+    color: #000000 !important;
+  }
+  
+  #containerMallacurricular .fw-bold {
+    color: #000000 !important;
+  }
+  
+  #containerMallacurricular #outCarreraNombre {
+    color: #000000 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+  
+  #containerMallacurricular #outCarreraEstudiante {
+    color: #000000 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+  }
+  
+  /* Ocultar elementos no deseados en impresión */
+  #containerMallacurricular #materiaEstadoInfo,
+  #containerMallacurricular #materiaEstado,
+  #containerMallacurricular .text-center.mt-3,
+  #containerMallacurricular .btn,
+  #containerMallacurricular .btn-outline-light,
+  #containerMallacurricular a,
+  #containerMallacurricular .d-flex {
+    display: none !important;
+  }
+  
+  /* Cards en impresión - REDUCIDAS */
+  #containerMallacurricular .card-materia {
+    border: 1.5px solid #555 !important;
+    box-shadow: none !important;
+    margin: 1.5px !important;
+    min-width: 65px !important;
+    max-width: 100px !important;
+    min-height: 48px !important;
+    max-height: 68px !important;
+    border-radius: 4px !important;
+    page-break-inside: avoid !important;
+    background-color: #ffffff !important;
+  }
+  
+  #containerMallacurricular .card-materia .card-body {
+    padding: 2px 4px !important;
+  }
+  
+  #containerMallacurricular .card-materia p {
+    font-size: 0.55rem !important;
+    color: #000 !important;
+  }
+  
+  #containerMallacurricular .card-materia .card-materia-title {
+    font-size: 0.5rem !important;
+    line-height: 1.1 !important;
+    max-height: 2em !important;
+    overflow: hidden !important;
+  }
+  
+  /* Colores de cards en impresión */
+  #containerMallacurricular .card-materia[data-materia-estado="aprobada"] {
+    background-color: #a3f3a3 !important;
+    border-color: #2d8f2d !important;
+  }
+  #containerMallacurricular .card-materia[data-materia-estado="inscrita"] {
+    background-color: #f5f571 !important;
+    border-color: #b8b830 !important;
+  }
+  #containerMallacurricular .card-materia[data-materia-estado="casoespecial"] {
+    background-color: #fcacac !important;
+    border-color: #c0392b !important;
+  }
+  #containerMallacurricular .card-materia[data-materia-estado="noinscrita"] {
+    background-color: #ffffff !important;
+    border-color: #999 !important;
+  }
+  
+  /* Filas de semestres en impresión */
+  #containerMallacurricular .row {
+    margin: 0 !important;
+    padding: 3px 0 !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    margin-bottom: 3px !important;
+    background: #ffffff !important;
+    page-break-inside: avoid !important;
+  }
+  
+  #containerMallacurricular .row.bg-body-secondary {
+    background: #f5f5f5 !important;
+  }
+  
+  #containerMallacurricular .col-12.text-center.fw-bold {
+    font-size: 0.6rem !important;
+    color: #000 !important;
+    margin: 1px 0 !important;
+  }
+  
+  /* ===== CARTA EN IMPRESIÓN ===== */
+  .carta-container {
+    box-shadow: none !important;
+    border: 1px solid #333 !important;
+    border-radius: 0 !important;
+    padding: 8px !important;
+    max-width: 100% !important;
+  }
+  
+  .carta-table {
+    font-size: 8px !important;
+  }
+  
+  .carta-table td,
+  .carta-table th {
+    padding: 3px 5px !important;
+    border: 1px solid #333 !important;
+  }
+  
+  /* ===== BOLETA EN IMPRESIÓN ===== */
+  #containerBoletaInscripcion.container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #containerBoletaInscripcion .row {
+    margin: 0 !important;
+  }
+
+  #containerBoletaInscripcion .row > div {
+    padding: 0 !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+  }
+
+  .boleta-container {
+    box-shadow: none !important;
+    border: 1px solid #333 !important;
+    border-radius: 0 !important;
+    padding: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  
+  .boleta-header {
+    margin-bottom: 10px !important;
+  }
+  
+  .boleta-header-universidad {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 3px !important;
+  }
+  
+  .boleta-header-facultad {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 3px !important;
+  }
+  
+  .boleta-header-titulo {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    margin-top: 4px !important;
+  }
+  
+  .boleta-fecha {
+    font-size: 10px !important;
+  }
+  
+  .boleta-registro-ci {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 30px !important;
+  }
+  
+  .boleta-label {
+    font-size: 11px !important;
+  }
+  
+  .boleta-registro-digits,
+  .boleta-ci-value {
+    font-size: 12px !important;
+    padding: 2px 4px !important;
+  }
+  
+  .boleta-registro-digits {
+    letter-spacing: 3px !important;
+  }
+  
+  #outEstudianteBoleta {
+    font-size: 12px !important;
+  }
+  
+  .boleta-table td,
+  .boleta-table th {
+    font-size: 11px !important;
+    padding: 6px 8px !important;
+    border: 1px solid #333 !important;
+  }
+  
+  /* Ocultar elementos de navegación */
+  .nav,
+  .d-print-none,
+  .btn,
+  .btn-sm,
+  .text-end.mt-3,
+  .d-flex.justify-content-end,
+  .btn-outline-light,
+  .btn-outline-secondary {
+    display: none !important;
+  }
+  
+  @page {
+    size: Letter;
+    margin: 6mm 5mm 6mm 5mm;
+  }
+}
+
+/* ===== RESPONSIVIDAD ===== */
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+  .card-materia {
+    max-width: 120px;
+    min-width: 85px;
+    max-height: 85px;
+    min-height: 65px;
+    margin: 3px;
+  }
+  .card-materia-title { font-size: 0.6rem; }
+  .card-materia .card-body { padding: 4px 6px !important; }
+  .card-materia p { font-size: 0.7rem !important; }
+  .nav-link {
+    font-size: 0.75rem;
+    padding: 4px 8px !important;
+  }
+  .carta-container { padding: 12px !important; }
+  .boleta-container { padding: 12px !important; }
+  .boleta-table td,
+  .boleta-table th {
+    font-size: 0.7rem;
+    padding: 3px 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-materia {
+    max-width: 90px;
+    min-width: 70px;
+    max-height: 75px;
+    min-height: 55px;
+    margin: 2px;
+  }
+  .card-materia-title { font-size: 0.5rem; }
+  .card-materia p { font-size: 0.6rem !important; }
+}
+
+/* ===== FOOTER DE CREDITOS ===== */
+.footer-credits {
+  padding: 10px 0 4px;
+}
+.footer-credits-signature {
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: #a0b4c8;
+  font-weight: 600;
+}
+
+/* ===== FORMULARIO DE REGISTRO - TAMAÑO AUMENTADO (~30%) ===== */
+#containerFormularioEstudiante .card-header {
+  font-size: 1.35rem;
+  padding: 0.9rem 1.2rem;
+}
+#containerFormularioEstudiante .card-body {
+  padding: 1.6rem !important;
+}
+#containerFormularioEstudiante .form-label {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem !important;
+}
+#containerFormularioEstudiante .form-control,
+#containerFormularioEstudiante .form-select {
+  font-size: 1.15rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.5rem;
+}
+#containerFormularioEstudiante .row {
+  margin-bottom: 0.25rem;
+}
+#containerFormularioEstudiante .btn {
+  font-size: 1.1rem;
+  padding: 0.65rem 1.3rem;
+}
+
+@media (max-width: 768px) {
+  #containerFormularioEstudiante .card-header {
+    font-size: 1.15rem;
+    padding: 0.75rem 1rem;
+  }
+  #containerFormularioEstudiante .card-body {
+    padding: 1.1rem !important;
+  }
+  #containerFormularioEstudiante .form-label {
+    font-size: 0.95rem;
+  }
+  #containerFormularioEstudiante .form-control,
+  #containerFormularioEstudiante .form-select {
+    font-size: 1rem;
+    padding: 0.55rem 0.75rem;
+  }
+  #containerFormularioEstudiante .btn {
+    font-size: 1rem;
+    padding: 0.55rem 1.1rem;
+    width: 100%;
+  }
+  #containerFormularioEstudiante .col-md-4.d-flex {
+    justify-content: center !important;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  #containerFormularioEstudiante .col-md-4.d-flex .btn {
+    flex: 1;
+    margin: 0 !important;
+  }
+}
+
+/* ===== UTILIDADES ===== */
+.cursorpointer { cursor: pointer; }
+.text-white { color: #ffffff !important; }
+.text-dark { color: #000000 !important; }
+.bg-body-secondary { background-color: #2a2a4a !important; }
